@@ -1,4 +1,4 @@
--- Musik latar: memakai assets/backsound.wav.
+-- Musik latar: memakai assets/backsound.ogg.
 -- Kalau file itu tidak ada, dipakai musik chiptune cadangan yang dibuat dari kode
 -- (melodi gelombang kotak + bass gelombang segitiga + ketukan noise).
 
@@ -19,7 +19,7 @@ local BASS = { 48, 45, 41, 43, 41, 48, 38, 43 }
 
 local function freq(m) return 440 * 2 ^ ((m - 69) / 12) end
 
-local FILE = "assets/backsound.wav"
+local FILE = "assets/backsound.ogg"
 local VOLUME = 0.5 -- ubah angka ini kalau musik terlalu keras/pelan (0 - 1)
 
 local function generated()
