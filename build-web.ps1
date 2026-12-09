@@ -34,6 +34,11 @@ if (-not (Test-Path $lovejs)) {
 node $lovejs -c -t "FlappyLua" -m 67108864 $game $web
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $web "index.html"))) { throw "love.js gagal" }
 
+# 3. Pasang tampilan halaman sendiri (web-template) menggantikan tampilan bawaan love.js
+Copy-Item (Join-Path $root "web-template\*") $web -Force
+Copy-Item (Join-Path $root "assets\PressStart2P-Regular.ttf") $web
+Remove-Item (Join-Path $web "theme") -Recurse -Force
+
 Remove-Item $tmp -Recurse -Force
 Remove-Item $game -Force
 Write-Host "Selesai! Versi web ada di: $web"
